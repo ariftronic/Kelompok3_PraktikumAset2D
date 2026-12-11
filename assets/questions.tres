@@ -1,0 +1,414 @@
+[gd_resource type="JSON" format=3]
+
+[resource]
+data = [
+  {
+    "misi": 1,
+    "soal": "Planet manakah yang dikenal sebagai \"Planet Merah\"?",
+    "pilihan": [
+      "Venus",
+      "Mars",
+      "Jupiter",
+      "Saturnus"
+    ],
+    "benar": 1,
+    "penjelasan": "Mars tampak merah karena tanahnya mengandung banyak besi oksida (karat).",
+    "petunjuk": "Planet Merah adalah planet ke-4 dari Matahari."
+  },
+  {
+    "misi": 1,
+    "soal": "Planet terbesar di Tata Surya adalah ...",
+    "pilihan": [
+      "Bumi",
+      "Saturnus",
+      "Jupiter",
+      "Neptunus"
+    ],
+    "benar": 2,
+    "penjelasan": "Jupiter planet terbesar. Diameternya sekitar 11 kali diameter Bumi.",
+    "petunjuk": "Planet ini punya Bintik Merah Raksasa, badai yang sangat besar."
+  },
+  {
+    "misi": 1,
+    "soal": "Planet yang paling dekat dengan Matahari adalah ...",
+    "pilihan": [
+      "Merkurius",
+      "Venus",
+      "Bumi",
+      "Mars"
+    ],
+    "benar": 0,
+    "penjelasan": "Merkurius adalah planet pertama sekaligus planet terkecil di Tata Surya.",
+    "petunjuk": "Namanya diambil dari dewa pembawa pesan yang cepat."
+  },
+  {
+    "misi": 1,
+    "soal": "Ada berapa planet di Tata Surya kita?",
+    "pilihan": [
+      "7 planet",
+      "8 planet",
+      "9 planet",
+      "10 planet"
+    ],
+    "benar": 1,
+    "penjelasan": "Ada 8 planet: Merkurius, Venus, Bumi, Mars, Jupiter, Saturnus, Uranus, Neptunus.",
+    "petunjuk": "Sejak 2006, Pluto digolongkan sebagai planet kerdil."
+  },
+  {
+    "misi": 1,
+    "soal": "Planet terpanas di Tata Surya adalah ...",
+    "pilihan": [
+      "Merkurius",
+      "Venus",
+      "Mars",
+      "Jupiter"
+    ],
+    "benar": 1,
+    "penjelasan": "Venus paling panas karena atmosfernya yang tebal memerangkap panas (efek rumah kaca).",
+    "petunjuk": "Planet ini sering disebut Bintang Kejora."
+  },
+  {
+    "misi": 1,
+    "soal": "Bumi mengelilingi Matahari satu kali dalam waktu sekitar ...",
+    "pilihan": [
+      "1 hari",
+      "30 hari",
+      "365 hari",
+      "12 tahun"
+    ],
+    "benar": 2,
+    "penjelasan": "Satu kali revolusi Bumi memerlukan sekitar 365,25 hari, yaitu satu tahun.",
+    "petunjuk": "Waktu ini sama dengan satu tahun kalender."
+  },
+  {
+    "misi": 2,
+    "soal": "Bulan mengelilingi Bumi. Apa peran Bulan dalam pasangan ini?",
+    "pilihan": [
+      "Planet induk",
+      "Satelit alami",
+      "Bintang",
+      "Komet"
+    ],
+    "benar": 1,
+    "petunjuk": "Perhatikan benda yang diorbit Bulan.",
+    "penjelasan": "Bulan merupakan satelit alami karena mengorbit Bumi.",
+    "mode": "pilihan"
+  },
+  {
+    "misi": 2,
+    "soal": "Astra melihat sisi lokasi pendaratan berubah dari siang menjadi malam. Gerak apa yang menjelaskannya?",
+    "pilihan": [
+      "Rotasi planet",
+      "Gerak komet",
+      "Orbit Bulan",
+      "Ledakan bintang"
+    ],
+    "benar": 0,
+    "petunjuk": "Bayangkan globe berputar di depan lampu.",
+    "penjelasan": "Rotasi membawa lokasi bergantian menghadap dan membelakangi Matahari.",
+    "mode": "pilihan"
+  },
+  {
+    "misi": 2,
+    "soal": "Wahana A mengorbit Matahari. Wahana B mengorbit Mars. Mana yang merupakan satelit buatan Mars?",
+    "pilihan": [
+      "Keduanya",
+      "Wahana A",
+      "Wahana B",
+      "Tidak ada"
+    ],
+    "benar": 2,
+    "petunjuk": "Cari pusat orbitnya.",
+    "penjelasan": "Wahana B dibuat manusia dan mengelilingi Mars.",
+    "mode": "pilihan"
+  },
+  {
+    "misi": 2,
+    "soal": "Di mana sehari berlangsung lebih singkat?",
+    "pilihan": [
+      "Planet berotasi 30 jam",
+      "Planet berotasi 10 jam",
+      "Keduanya sama",
+      "Ditentukan jumlah bulan"
+    ],
+    "benar": 1,
+    "petunjuk": "Bandingkan waktu untuk satu putaran.",
+    "penjelasan": "Dengan gerak orbit diabaikan, rotasi 10 jam menghasilkan siklus harian lebih singkat.",
+    "mode": "pilihan"
+  },
+  {
+    "misi": 2,
+    "soal": "Bumi mengelilingi Matahari sekali. Satuan waktu apa yang paling cocok?",
+    "pilihan": [
+      "Satu hari",
+      "Satu bulan",
+      "Satu minggu",
+      "Satu tahun"
+    ],
+    "benar": 3,
+    "petunjuk": "Bedakan gerak mengitari Matahari dan berputar pada poros.",
+    "penjelasan": "Satu revolusi Bumi menjadi dasar satu tahun.",
+    "mode": "pilihan"
+  },
+  {
+    "misi": 2,
+    "soal": "Apa persamaan Bumi dan Bulan saat terlihat terang dari luar angkasa?",
+    "pilihan": [
+      "Keduanya bintang",
+      "Keduanya memantulkan cahaya",
+      "Keduanya menghasilkan cahaya tampak sendiri",
+      "Keduanya planet"
+    ],
+    "benar": 1,
+    "petunjuk": "Cari asal cahaya yang menyinari keduanya.",
+    "penjelasan": "Keduanya terlihat karena memantulkan cahaya Matahari.",
+    "mode": "pilihan"
+  },
+  {
+    "misi": 3,
+    "soal": "Panel surya aktif di dekat sebuah bintang. Dari mana cahaya bintang berasal?",
+    "pilihan": [
+      "Pantulan planet",
+      "Es pada permukaan",
+      "Energi dari dalam bintang",
+      "Bayangan satelit"
+    ],
+    "benar": 2,
+    "petunjuk": "Bintang menghasilkan energi di intinya.",
+    "penjelasan": "Fusi di inti bintang menyediakan energi yang akhirnya terpancar sebagai cahaya.",
+    "mode": "pilihan"
+  },
+  {
+    "misi": 3,
+    "soal": "Dua bintang sama terang secara intrinsik. Dari Bumi, A tampak lebih redup. Jika ruang jernih, mana penjelasannya?",
+    "pilihan": [
+      "A lebih jauh",
+      "A lebih dekat",
+      "A satelit",
+      "A diam"
+    ],
+    "benar": 0,
+    "petunjuk": "Bandingkan jarak dua lampu yang sama.",
+    "penjelasan": "Cahaya dari bintang yang lebih jauh tersebar pada area yang lebih besar.",
+    "mode": "pilihan"
+  },
+  {
+    "misi": 3,
+    "soal": "Sebuah titik terang menunjukkan fase sabit seperti Venus. Apa penjelasan paling masuk akal?",
+    "pilihan": [
+      "Bintang padam sebelah",
+      "Langit berlubang",
+      "Semua bintang sabit",
+      "Kita melihat bagian planet yang disinari"
+    ],
+    "benar": 3,
+    "petunjuk": "Pikirkan permukaan bola dan arah cahaya.",
+    "penjelasan": "Fase terjadi saat bagian permukaan terang yang tampak dari Bumi berubah.",
+    "mode": "pilihan"
+  },
+  {
+    "misi": 3,
+    "soal": "Mengapa pola rasi dapat terlihat berdekatan meski bintangnya berjauhan?",
+    "pilihan": [
+      "Semua bintang satu orbit",
+      "Garis pandang kita serupa",
+      "Ada tali cahaya",
+      "Jarak semua bintang sama"
+    ],
+    "benar": 1,
+    "petunjuk": "Langit terlihat seperti bidang dari sudut pandang kita.",
+    "penjelasan": "Arah pandang yang berdekatan dapat menyatukan bintang pada jarak berbeda menjadi satu pola.",
+    "mode": "pilihan"
+  },
+  {
+    "misi": 3,
+    "soal": "Mengapa sebagian besar bintang lain sulit dilihat pada siang hari dari Bumi?",
+    "pilihan": [
+      "Bintang berhenti bersinar",
+      "Bumi berhenti berotasi",
+      "Langit terang oleh hamburan cahaya Matahari",
+      "Bintang tertutup Bulan"
+    ],
+    "benar": 2,
+    "petunjuk": "Perhatikan kecerahan latar langit.",
+    "penjelasan": "Atmosfer menghamburkan cahaya Matahari sehingga cahaya bintang lain kalah terang.",
+    "mode": "pilihan"
+  },
+  {
+    "misi": 3,
+    "soal": "Astra memotret rasi yang sama selang beberapa jam. Polanya tampak bergeser bersama. Mengapa?",
+    "pilihan": [
+      "Rotasi Bumi",
+      "Bentuk semua bintang berubah",
+      "Rasi mengitari rover",
+      "Matahari tertutup"
+    ],
+    "benar": 0,
+    "petunjuk": "Pikirkan posisi pengamat di permukaan Bumi.",
+    "penjelasan": "Rotasi Bumi mengubah arah langit yang dihadapi pengamat.",
+    "mode": "pilihan"
+  },
+  {
+    "misi": 4,
+    "soal": "Gerakkan Bulan agar bayangannya mengenai penanda rover di Bumi.",
+    "pilihan": [],
+    "benar": -1,
+    "petunjuk": "Ikuti arah cahaya dari kiri. Sejajarkan pusat bayangan dengan penanda.",
+    "penjelasan": "Bulan berada di antara Matahari dan Bumi. Daerah yang terkena bayangan Bulan mengalami gerhana Matahari.",
+    "mode": "visual"
+  },
+  {
+    "misi": 4,
+    "soal": "Bulan purnama masih terang padahal Bumi berada kira-kira di tengah. Mengapa gerhana Bulan tidak selalu terjadi?",
+    "pilihan": [
+      "Bulan memancarkan cahaya",
+      "Orbit Bulan miring",
+      "Bumi mengecil",
+      "Matahari berpindah orbit"
+    ],
+    "benar": 1,
+    "petunjuk": "Kira-kira segaris belum tentu tepat segaris.",
+    "penjelasan": "Kemiringan orbit Bulan membuatnya sering melintas di atas atau di bawah bayangan Bumi.",
+    "mode": "pilihan"
+  },
+  {
+    "misi": 4,
+    "soal": "Satu kota mengalami gerhana Matahari total dan kota lain hanya sebagian. Apa penyebabnya?",
+    "pilihan": [
+      "Matahari berbeda",
+      "Jam kota salah",
+      "Posisi kota terhadap bayangan Bulan",
+      "Awan menyebabkan totalitas"
+    ],
+    "benar": 2,
+    "petunjuk": "Periksa bagian bayangan yang mencapai permukaan.",
+    "penjelasan": "Kota pada umbra dapat mengalami gerhana total; kota di penumbra melihat sebagian.",
+    "mode": "pilihan"
+  },
+  {
+    "misi": 4,
+    "soal": "Bumi menghalangi sinar Matahari menuju Bulan. Peristiwa apa yang harus dicatat Astra?",
+    "pilihan": [
+      "Gerhana Bulan",
+      "Gerhana Matahari",
+      "Bulan baru biasa",
+      "Transit Mars"
+    ],
+    "benar": 0,
+    "petunjuk": "Cari benda yang masuk ke dalam bayangan.",
+    "penjelasan": "Gerhana Bulan terjadi ketika Bulan memasuki bayangan Bumi.",
+    "mode": "pilihan"
+  },
+  {
+    "misi": 4,
+    "soal": "Astra menggeser model Bulan menjauh dari garis Matahari–Bumi. Apa yang terjadi pada bayangan Bulan di Bumi?",
+    "pilihan": [
+      "Menutupi semua kota",
+      "Selalu di pusat Bumi",
+      "Berubah menjadi cahaya",
+      "Bergeser dan dapat meleset dari Bumi"
+    ],
+    "benar": 3,
+    "petunjuk": "Bayangan mengikuti arah sinar dari sumber cahaya.",
+    "penjelasan": "Perubahan posisi Bulan mengubah letak bayangannya terhadap Bumi.",
+    "mode": "pilihan"
+  },
+  {
+    "misi": 4,
+    "soal": "Seorang pengamat hanya melihat sebagian piringan Matahari tertutup Bulan. Di mana ia berada?",
+    "pilihan": [
+      "Di inti Bumi",
+      "Di penumbra Bulan",
+      "Di umbra Bumi",
+      "Di malam hari"
+    ],
+    "benar": 1,
+    "petunjuk": "Bayangan sebagian disebut penumbra.",
+    "penjelasan": "Dari penumbra, Bulan menutupi sebagian piringan Matahari.",
+    "mode": "pilihan"
+  },
+  {
+    "misi": 5,
+    "soal": "Rover di sisi siang mendeteksi penurunan cahaya sesaat. Bulan terlihat melintas di depan Matahari. Kesimpulan terbaik?",
+    "pilihan": [
+      "Matahari padam",
+      "Pergantian musim",
+      "Gerhana Matahari setempat",
+      "Gerhana Bulan"
+    ],
+    "benar": 2,
+    "petunjuk": "Gunakan posisi pengamat sekaligus arah cahaya.",
+    "penjelasan": "Bulan menghalangi sebagian atau seluruh cahaya Matahari bagi pengamat di lintasan bayangannya.",
+    "mode": "pilihan"
+  },
+  {
+    "misi": 5,
+    "soal": "Dari pangkalan, planet P terlihat sabit dan bintang S tetap terlihat bulat. Model mana paling cocok?",
+    "pilihan": [
+      "P memantulkan cahaya; S memancarkan cahaya",
+      "Keduanya lampu",
+      "P adalah bayangan S",
+      "S mengorbit P setiap hari"
+    ],
+    "benar": 0,
+    "petunjuk": "Gunakan dua pengamatan, yaitu fase dan sumber cahaya.",
+    "penjelasan": "Planet menunjukkan fase dari sisi yang disinari. Bintang merupakan sumber cahaya sendiri.",
+    "mode": "pilihan"
+  },
+  {
+    "misi": 5,
+    "soal": "Panel rover kehilangan cahaya setiap 20 jam secara teratur, tanpa Bulan melintas. Apa dugaan paling kuat?",
+    "pilihan": [
+      "Gerhana total berulang",
+      "Rotasi planet menghasilkan malam",
+      "Kerusakan semua bintang",
+      "Rover masuk umbra Bulan"
+    ],
+    "benar": 1,
+    "petunjuk": "Cari proses berulang yang tidak memerlukan Bulan.",
+    "penjelasan": "Rotasi planet dapat membawa rover ke sisi malam dan kembali ke siang.",
+    "mode": "pilihan"
+  },
+  {
+    "misi": 5,
+    "soal": "Dua rover berjauhan. Hanya A melihat Matahari tertutup penuh oleh Bulan. Data mana mendukung laporan A?",
+    "pilihan": [
+      "B berada di malam hari juga",
+      "A tepat di penumbra",
+      "Bulan memancarkan cahaya",
+      "Lintasan umbra melewati A"
+    ],
+    "benar": 3,
+    "petunjuk": "Totalitas membutuhkan bagian bayangan yang paling gelap.",
+    "penjelasan": "Umbra Bulan menutupi area terbatas sehingga kedua rover dapat melihat keadaan berbeda.",
+    "mode": "pilihan"
+  },
+  {
+    "misi": 5,
+    "soal": "Bulan baru terjadi tanpa gerhana. Data posisi mana yang menjelaskan keduanya?",
+    "pilihan": [
+      "Bumi berada di antara Bulan dan Matahari",
+      "Bulan ada di sisi Matahari tetapi bayangannya meleset",
+      "Bulan berubah jadi bintang",
+      "Semua benda tepat segaris"
+    ],
+    "benar": 1,
+    "petunjuk": "Bedakan fase Bulan dari kesejajaran tiga benda.",
+    "penjelasan": "Bulan baru terjadi ketika sisi terangnya membelakangi Bumi. Gerhana tidak terjadi karena orbit Bulan yang miring membuat bayangannya lewat di atas atau di bawah Bumi.",
+    "mode": "pilihan"
+  },
+  {
+    "misi": 5,
+    "soal": "Peta rasi bergeser setiap malam sepanjang tahun bila dilihat pada jam yang sama. Apa yang membantu menjelaskan perubahan musiman itu?",
+    "pilihan": [
+      "Rasi berputar mengitari Bumi setiap tahun",
+      "Seluruh bintang menghilang",
+      "Posisi Bumi berubah selama mengorbit Matahari",
+      "Semua planet berhenti"
+    ],
+    "benar": 2,
+    "petunjuk": "Pertimbangkan arah sisi malam Bumi pada dua musim.",
+    "penjelasan": "Di posisi orbit yang berbeda, sisi malam Bumi menghadap bagian langit yang berbeda.",
+    "mode": "pilihan"
+  }
+]

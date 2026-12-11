@@ -1,0 +1,178 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/Astra/SpriteSheet_Astra_Idle.png" id="Idle"]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/Astra/SpriteSheet_Astra_Jetpack.png" id="Jetpack"]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/Astra/SpriteSheet_Astra_Jump.png" id="Jump"]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/Astra/SpriteSheet_Astra_Rentang.png" id="Rentang"]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/Astra/SpriteSheet_Astra_Walk.png" id="Walk"]
+
+[sub_resource type="AtlasTexture" id="Idle_0"]
+atlas = ExtResource("Idle")
+region = Rect2(0, 0, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Idle_1"]
+atlas = ExtResource("Idle")
+region = Rect2(128, 0, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Idle_2"]
+atlas = ExtResource("Idle")
+region = Rect2(256, 0, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Idle_3"]
+atlas = ExtResource("Idle")
+region = Rect2(384, 0, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Jetpack_0"]
+atlas = ExtResource("Jetpack")
+region = Rect2(0, 0, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Jetpack_1"]
+atlas = ExtResource("Jetpack")
+region = Rect2(128, 0, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Jetpack_2"]
+atlas = ExtResource("Jetpack")
+region = Rect2(256, 0, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Jetpack_3"]
+atlas = ExtResource("Jetpack")
+region = Rect2(384, 0, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Jump_0"]
+atlas = ExtResource("Jump")
+region = Rect2(0, 0, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Jump_1"]
+atlas = ExtResource("Jump")
+region = Rect2(128, 0, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Jump_2"]
+atlas = ExtResource("Jump")
+region = Rect2(256, 0, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Jump_3"]
+atlas = ExtResource("Jump")
+region = Rect2(384, 0, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Jump_4"]
+atlas = ExtResource("Jump")
+region = Rect2(512, 0, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Jump_5"]
+atlas = ExtResource("Jump")
+region = Rect2(640, 0, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Jump_6"]
+atlas = ExtResource("Jump")
+region = Rect2(768, 0, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Jump_7"]
+atlas = ExtResource("Jump")
+region = Rect2(896, 0, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Jump_8"]
+atlas = ExtResource("Jump")
+region = Rect2(1024, 0, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Jump_9"]
+atlas = ExtResource("Jump")
+region = Rect2(1152, 0, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Rentang_0"]
+atlas = ExtResource("Rentang")
+region = Rect2(0, 0, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Rentang_1"]
+atlas = ExtResource("Rentang")
+region = Rect2(128, 0, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Rentang_2"]
+atlas = ExtResource("Rentang")
+region = Rect2(256, 0, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Rentang_3"]
+atlas = ExtResource("Rentang")
+region = Rect2(384, 0, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Rentang_4"]
+atlas = ExtResource("Rentang")
+region = Rect2(512, 0, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Rentang_5"]
+atlas = ExtResource("Rentang")
+region = Rect2(640, 0, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Rentang_6"]
+atlas = ExtResource("Rentang")
+region = Rect2(768, 0, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Rentang_7"]
+atlas = ExtResource("Rentang")
+region = Rect2(896, 0, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Walk_0"]
+atlas = ExtResource("Walk")
+region = Rect2(0, 0, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Walk_1"]
+atlas = ExtResource("Walk")
+region = Rect2(128, 0, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Walk_2"]
+atlas = ExtResource("Walk")
+region = Rect2(256, 0, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Walk_3"]
+atlas = ExtResource("Walk")
+region = Rect2(384, 0, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Walk_4"]
+atlas = ExtResource("Walk")
+region = Rect2(512, 0, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Walk_5"]
+atlas = ExtResource("Walk")
+region = Rect2(640, 0, 128, 128)
+filter_clip = true
+
+[resource]
+animations = [{"frames": [{"duration": 1.0, "texture": SubResource("Idle_0")}, {"duration": 1.0, "texture": SubResource("Idle_1")}, {"duration": 1.0, "texture": SubResource("Idle_2")}, {"duration": 1.0, "texture": SubResource("Idle_3")}], "loop": true, "name": &"idle", "speed": 8.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("Jetpack_0")}, {"duration": 1.0, "texture": SubResource("Jetpack_1")}, {"duration": 1.0, "texture": SubResource("Jetpack_2")}, {"duration": 1.0, "texture": SubResource("Jetpack_3")}], "loop": true, "name": &"jetpack", "speed": 9.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("Jump_0")}, {"duration": 1.0, "texture": SubResource("Jump_1")}, {"duration": 1.0, "texture": SubResource("Jump_2")}, {"duration": 1.0, "texture": SubResource("Jump_3")}, {"duration": 1.0, "texture": SubResource("Jump_4")}, {"duration": 1.0, "texture": SubResource("Jump_5")}, {"duration": 1.0, "texture": SubResource("Jump_6")}, {"duration": 1.0, "texture": SubResource("Jump_7")}, {"duration": 1.0, "texture": SubResource("Jump_8")}, {"duration": 1.0, "texture": SubResource("Jump_9")}], "loop": false, "name": &"jump", "speed": 10.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("Rentang_0")}, {"duration": 1.0, "texture": SubResource("Rentang_1")}, {"duration": 1.0, "texture": SubResource("Rentang_2")}, {"duration": 1.0, "texture": SubResource("Rentang_3")}, {"duration": 1.0, "texture": SubResource("Rentang_4")}, {"duration": 1.0, "texture": SubResource("Rentang_5")}, {"duration": 1.0, "texture": SubResource("Rentang_6")}, {"duration": 1.0, "texture": SubResource("Rentang_7")}], "loop": false, "name": &"rentang", "speed": 6.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("Walk_0")}, {"duration": 1.0, "texture": SubResource("Walk_1")}, {"duration": 1.0, "texture": SubResource("Walk_2")}, {"duration": 1.0, "texture": SubResource("Walk_3")}, {"duration": 1.0, "texture": SubResource("Walk_4")}, {"duration": 1.0, "texture": SubResource("Walk_5")}], "loop": true, "name": &"walk", "speed": 10.0}]

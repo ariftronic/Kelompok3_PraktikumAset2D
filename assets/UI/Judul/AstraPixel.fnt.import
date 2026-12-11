@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://cbjagsse7av3d"
+path="res://.godot/imported/AstraPixel.fnt-0ca77b42305bacff296883cbd86fba9a.fontdata"
+
+[deps]
+
+source_file="res://assets/UI/Judul/AstraPixel.fnt"
+dest_files=["res://.godot/imported/AstraPixel.fnt-0ca77b42305bacff296883cbd86fba9a.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

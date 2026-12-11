@@ -1,0 +1,162 @@
+[gd_scene format=3]
+
+[ext_resource type="SpriteFrames" path="res://scenes/Astra.tres" id="Astra"]
+
+[ext_resource type="SpriteFrames" path="res://scenes/BotO.tres" id="BotO"]
+
+[ext_resource type="Script" path="res://scripts/replay.gd" id="replay"]
+
+[node name="Character_Test" type="Node2D"]
+
+[node name="Title" type="Label" parent="."]
+offset_left = 0.0
+offset_top = 4.0
+offset_right = 512.0
+offset_bottom = 31.0
+theme_override_font_sizes/font_size = 16
+text = "ASTRA STAR QUEST   /   Uji karakter"
+horizontal_alignment = 1
+vertical_alignment = 1
+modulate = Color(0.98,0.84,0.55,1)
+
+[node name="BaselineGuide116" type="ColorRect" parent="."]
+offset_left = 22.0
+offset_right = 490.0
+offset_top = 116.0
+offset_bottom = 117.0
+color = Color(0.28,0.49,0.58,1)
+
+[node name="BaselineGuide234" type="ColorRect" parent="."]
+offset_left = 22.0
+offset_right = 490.0
+offset_top = 234.0
+offset_bottom = 235.0
+color = Color(0.28,0.49,0.58,1)
+
+[node name="Astra_Idle" type="AnimatedSprite2D" parent="."]
+position = Vector2(65,83.5)
+scale = Vector2(0.625,0.625)
+sprite_frames = ExtResource("Astra")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="LabelAstraIdle" type="Label" parent="."]
+offset_left = 9.0
+offset_top = 120.0
+offset_right = 121.0
+offset_bottom = 137.0
+theme_override_font_sizes/font_size = 11
+text = "Astra · Idle"
+horizontal_alignment = 1
+vertical_alignment = 1
+modulate = Color(0.95,0.96,0.99,1)
+
+[node name="Astra_Walk" type="AnimatedSprite2D" parent="."]
+position = Vector2(192,83.5)
+scale = Vector2(0.625,0.625)
+sprite_frames = ExtResource("Astra")
+animation = &"walk"
+autoplay = "walk"
+
+[node name="LabelAstraWalk" type="Label" parent="."]
+offset_left = 136.0
+offset_top = 120.0
+offset_right = 248.0
+offset_bottom = 137.0
+theme_override_font_sizes/font_size = 11
+text = "Astra · Walk"
+horizontal_alignment = 1
+vertical_alignment = 1
+modulate = Color(0.95,0.96,0.99,1)
+
+[node name="BotO_Idle" type="AnimatedSprite2D" parent="."]
+position = Vector2(320,83.5)
+scale = Vector2(0.625,0.625)
+sprite_frames = ExtResource("BotO")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="LabelBotOIdle" type="Label" parent="."]
+offset_left = 264.0
+offset_top = 120.0
+offset_right = 376.0
+offset_bottom = 137.0
+theme_override_font_sizes/font_size = 11
+text = "Bot-O · Idle"
+horizontal_alignment = 1
+vertical_alignment = 1
+modulate = Color(0.95,0.96,0.99,1)
+
+[node name="BotO_Walk" type="AnimatedSprite2D" parent="."]
+position = Vector2(447,83.5)
+scale = Vector2(0.625,0.625)
+sprite_frames = ExtResource("BotO")
+animation = &"walk"
+autoplay = "walk"
+
+[node name="LabelBotOWalk" type="Label" parent="."]
+offset_left = 391.0
+offset_top = 120.0
+offset_right = 503.0
+offset_bottom = 137.0
+theme_override_font_sizes/font_size = 11
+text = "Bot-O · Walk"
+horizontal_alignment = 1
+vertical_alignment = 1
+modulate = Color(0.95,0.96,0.99,1)
+
+[node name="Astra_Jump" type="AnimatedSprite2D" parent="."]
+position = Vector2(113,201.5)
+scale = Vector2(0.625,0.625)
+sprite_frames = ExtResource("Astra")
+animation = &"jump"
+autoplay = "jump"
+script = ExtResource("replay")
+
+[node name="LabelAstraJump" type="Label" parent="."]
+offset_left = 57.0
+offset_top = 238.0
+offset_right = 169.0
+offset_bottom = 255.0
+theme_override_font_sizes/font_size = 11
+text = "Astra · Jump"
+horizontal_alignment = 1
+vertical_alignment = 1
+modulate = Color(0.95,0.96,0.99,1)
+
+[node name="Astra_Jetpack" type="AnimatedSprite2D" parent="."]
+position = Vector2(256,201.5)
+scale = Vector2(0.625,0.625)
+sprite_frames = ExtResource("Astra")
+animation = &"jetpack"
+autoplay = "jetpack"
+
+[node name="LabelAstraJetpack" type="Label" parent="."]
+offset_left = 200.0
+offset_top = 238.0
+offset_right = 312.0
+offset_bottom = 255.0
+theme_override_font_sizes/font_size = 11
+text = "Astra · Jetpack"
+horizontal_alignment = 1
+vertical_alignment = 1
+modulate = Color(0.95,0.96,0.99,1)
+
+[node name="Astra_Rentang" type="AnimatedSprite2D" parent="."]
+position = Vector2(399,201.5)
+scale = Vector2(0.625,0.625)
+sprite_frames = ExtResource("Astra")
+animation = &"rentang"
+autoplay = "rentang"
+script = ExtResource("replay")
+
+[node name="LabelAstraRentang" type="Label" parent="."]
+offset_left = 343.0
+offset_top = 238.0
+offset_right = 455.0
+offset_bottom = 255.0
+theme_override_font_sizes/font_size = 11
+text = "Astra · Rentang"
+horizontal_alignment = 1
+vertical_alignment = 1
+modulate = Color(0.95,0.96,0.99,1)
