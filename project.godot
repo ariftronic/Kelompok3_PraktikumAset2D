@@ -15,6 +15,9 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 [application]
 
 config/name="Astra Star Quest"
+boot_splash/image="res://assets/UI/Judul/Logo.png"
+boot_splash/bg_color=Color(0.037, 0.043, 0.102, 1)
+boot_splash/use_filter=false
 run/main_scene="res://Main.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 
@@ -25,6 +28,7 @@ window/size/viewport_height=288
 window/size/window_width_override=1024
 window/size/window_height_override=576
 window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
 
 [rendering]
 

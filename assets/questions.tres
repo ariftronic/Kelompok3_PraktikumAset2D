@@ -250,6 +250,7 @@ data = [
   },
   {
     "misi": 4,
+    "diagram": "GerhanaMatahari",
     "soal": "Gerakkan Bulan agar bayangannya mengenai penanda rover di Bumi.",
     "pilihan": [],
     "benar": -1,
@@ -259,6 +260,7 @@ data = [
   },
   {
     "misi": 4,
+    "diagram": "GerhanaBulan",
     "soal": "Bulan purnama masih terang padahal Bumi berada kira-kira di tengah. Mengapa gerhana Bulan tidak selalu terjadi?",
     "pilihan": [
       "Bulan memancarkan cahaya",
@@ -273,6 +275,7 @@ data = [
   },
   {
     "misi": 4,
+    "diagram": "GerhanaMatahari",
     "soal": "Satu kota mengalami gerhana Matahari total dan kota lain hanya sebagian. Apa penyebabnya?",
     "pilihan": [
       "Matahari berbeda",
@@ -287,6 +290,7 @@ data = [
   },
   {
     "misi": 4,
+    "diagram": "GerhanaBulan",
     "soal": "Bumi menghalangi sinar Matahari menuju Bulan. Peristiwa apa yang harus dicatat Astra?",
     "pilihan": [
       "Gerhana Bulan",
@@ -301,6 +305,7 @@ data = [
   },
   {
     "misi": 4,
+    "diagram": "GerhanaMatahari",
     "soal": "Astra menggeser model Bulan menjauh dari garis Matahari–Bumi. Apa yang terjadi pada bayangan Bulan di Bumi?",
     "pilihan": [
       "Menutupi semua kota",
@@ -315,6 +320,7 @@ data = [
   },
   {
     "misi": 4,
+    "diagram": "GerhanaMatahari",
     "soal": "Seorang pengamat hanya melihat sebagian piringan Matahari tertutup Bulan. Di mana ia berada?",
     "pilihan": [
       "Di inti Bumi",
@@ -329,6 +335,7 @@ data = [
   },
   {
     "misi": 5,
+    "diagram": "GerhanaMatahari",
     "soal": "Rover di sisi siang mendeteksi penurunan cahaya sesaat. Bulan terlihat melintas di depan Matahari. Kesimpulan terbaik?",
     "pilihan": [
       "Matahari padam",
@@ -371,6 +378,7 @@ data = [
   },
   {
     "misi": 5,
+    "diagram": "GerhanaMatahari",
     "soal": "Dua rover berjauhan. Hanya A melihat Matahari tertutup penuh oleh Bulan. Data mana mendukung laporan A?",
     "pilihan": [
       "B berada di malam hari juga",
@@ -385,6 +393,7 @@ data = [
   },
   {
     "misi": 5,
+    "diagram": "GerhanaMatahari",
     "soal": "Bulan baru terjadi tanpa gerhana. Data posisi mana yang menjelaskan keduanya?",
     "pilihan": [
       "Bumi berada di antara Bulan dan Matahari",
