@@ -14,3 +14,6 @@ volume_db = -10.0
 [node name="Effects" type="AudioStreamPlayer" parent="."]
 volume_db = -4.0
 max_polyphony = 6
+
+[node name="Danger" type="AudioStreamPlayer" parent="."]
+volume_db = -80.0

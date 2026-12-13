@@ -3,6 +3,31 @@
 [resource]
 data = [
   {
+    "misi": 1, "mode": "visual", "pilihan": [], "benar": -1,
+    "soal": "Susun planet dari yang terdekat dengan Matahari, lalu arahkan antena ke Bumi.",
+    "petunjuk": "Ikuti orbit dari dalam ke luar. Bumi berada di orbit ketiga.",
+    "penjelasan": "Merkurius, Venus, Bumi, lalu Mars. Antena menangkap dua nada pendek dan satu panjang dari arah Bumi."
+  },
+  {
+    "misi": 2, "mode": "visual", "pilihan": [], "benar": -1,
+    "soal": "Putar Bumi agar rover mengalami siang dan malam.",
+    "petunjuk": "Putar titik emas menghadap Matahari untuk siang, lalu ke sisi gelap untuk malam.",
+    "penjelasan": "Rotasi membawa rover dari sisi yang menghadap Matahari ke sisi malam. Posisi rover di permukaan Bumi tetap sama."
+  },
+  {
+    "misi": 3, "mode": "visual", "pilihan": [], "benar": -1,
+    "soal": "Tumpuk dua pengamatan sampai pola bintang menyatu.",
+    "petunjuk": "Geser kelima bintang biru bersama-sama sampai menutupi pola emas.",
+    "penjelasan": "Saat Bumi berputar, posisi rasi di langit tampak bergeser. Pola antarbintang tetap dapat dikenali."
+  },
+  {
+    "misi": 5, "mode": "visual", "pilihan": [], "benar": -1,
+    "soal": "Majukan waktu sampai Bulan masuk ke bayangan Bumi.",
+    "petunjuk": "Cari bagian orbit di sisi kanan Bumi yang berada dalam bayangan.",
+    "penjelasan": "Bumi menghalangi cahaya Matahari. Bulan mengalami gerhana ketika melewati bayangan Bumi.",
+    "diagram": "GerhanaBulan"
+  },
+  {
     "misi": 1,
     "soal": "Planet manakah yang dikenal sebagai \"Planet Merah\"?",
     "pilihan": [

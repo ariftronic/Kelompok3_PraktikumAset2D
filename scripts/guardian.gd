@@ -7,6 +7,9 @@ const DARK = Color("#14142e")
 const GOLD = Color("#ffda79")
 const REACTION = .78
 var state := "ready"
+var pattern := [0,1,2]
+var matched := 0
+var repeat := false
 var energy := 3
 var stars := 0
 var lane := 1
@@ -52,6 +55,39 @@ func advance(dt: float):
 			safe=2
 		else: next_wave()
 
+func show_pattern():
+	pattern.shuffle()
+	matched=0
+	age=0.
+	state="observe"
+
+func pick_pattern(index: int) -> bool:
+	if age<3.: return false
+	if index!=pattern[matched]:
+		matched=0
+		repeat=true
+		age=0.
+		return false
+	matched+=1
+	return true
+
+func draw_pattern(v):
+	v.pic("Latar/PusatGalaksi",0,0,512,288)
+	v.draw_rect(Rect2(0,0,512,288),Color(DARK,.78))
+	v.heading(20,35,472,"FASE 2   POLA CAHAYA",14)
+	draw_keeper(v,Vector2(256,81),0.)
+	for i in 3:
+		var on: bool = age<3. and i==pattern[int(age)] and fmod(age,1.)<.78
+		var at := Vector2(LANES[i],149)
+		v.draw_arc(at,22,0,TAU,24,GOLD if on else CLEAR,2)
+		if on:
+			v.glow(at,Vector2.ONE*42,GOLD)
+			v.draw_star(at,17)
+		else: v.caption(at.x-18,131,36,36,str(i+1),14)
+	var title := "Ulangi urutan lampu.  %d/3"%matched
+	if age<3.: title="Coba lagi. Ingat urutannya." if repeat else "Perhatikan tiga kilatan Penjaga."
+	v.caption(24,180,464,28,title,13,CLEAR)
+
 func draw(v):
 	v.pic("Latar/PusatGalaksi",0,0,512,288)
 	v.draw_rect(Rect2(0,0,512,288),Color(DARK,.65))
@@ -63,7 +99,7 @@ func draw(v):
 	draw_keeper(v,center,flash)
 	v.panel(5,4,502,28)
 	v.caption(11,4,109,27,"Energi  %d/3"%energy,11,CORRUPT if energy==1 else Color.WHITE)
-	v.heading(132,24,248,"PENJAGA INTI",13)
+	v.heading(132,24,248,"FASE 1   PENJAGA INTI",12)
 	for i in 3:
 		var point := Vector2(389+i*20,18)
 		if i<stars: v.draw_star(point,7)
@@ -109,7 +145,7 @@ func draw(v):
 		var text := "Pilih jalur bintang dengan ← / →, tombol 1–3, atau klik."
 		if v.using_pad: text="Pindah ke jalur bintang dengan D-pad kiri atau kanan."
 		if state=="fall" and lane==safe: text="Jalur aman! Tunggu sampai bintangnya turun."
-		if state=="caught": text="Penjaga tenang. Sambungkan inti!" if stars==3 else "Bintang tertangkap!  %d/3"%stars
+		if state=="caught": text="Penjaga tenang. Perhatikan polanya!" if stars==3 else "Bintang tertangkap!  %d/3"%stars
 		elif state=="miss": text="Terkena gangguan! Energi berkurang satu."
 		v.caption(21,217,470,23,text,11,tint if reacting else Color.WHITE)
 		if state=="fall": v.draw_rect(Rect2(0,216,512*(1.-age/duration()),2),GOLD)

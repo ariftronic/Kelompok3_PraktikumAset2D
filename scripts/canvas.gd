@@ -4,12 +4,36 @@ const GOLD = Color("#ffda79")
 const CYAN = Color("#91e7ff")
 const INK = Color("#111a31")
 var cache := {}
+var suit := 0
+var bot_skin := 0
+const PALETTES = [["#5c3d2e","#4cc9f0","#f4d35e"],["#284b67","#72ffcc","#f39ad1"],["#733253","#ffc896","#bbacff"]]
+
+func skin_texture(tex: Texture2D, key: String, style: int) -> Texture2D:
+	var variant := key+str(style)
+	if not cache.has(variant):
+		var img := tex.get_image()
+		if img.is_compressed(): img.decompress()
+		var colors := {}
+		for i in 3: colors[Color(PALETTES[0][i]).to_rgba32()]=Color(PALETTES[style][i])
+		for y in img.get_height():
+			for x in img.get_width():
+				var pixel := img.get_pixel(x,y).to_rgba32()
+				if colors.has(pixel): img.set_pixel(x,y,colors[pixel])
+		cache[variant]=ImageTexture.create_from_image(img)
+	return cache[variant]
+
 var muted := false
+var muffled := false
 var music_volume := 100
 var effects_volume := 100
 var reduce_shake := false
 var light_falloff: GradientTexture2D
 var interface_font: Font
+
+var world_view := Transform2D.IDENTITY
+
+func local_view(at: Vector2, rotation_angle := 0., scale_by := Vector2.ONE):
+	draw_set_transform_matrix(world_view*Transform2D(rotation_angle,scale_by,0,at))
 
 func ui_font() -> Font:
 	if not interface_font:
@@ -40,10 +64,13 @@ func asset(path: String, ext: String):
 
 func pic(id: String, x: float, y: float, w: float, h: float, flip := false):
 	var tex: Texture2D = asset(id, ".png")
+	if (suit or bot_skin) and id.begins_with("Karakter/"):
+		var style := suit if "astra" in id.to_lower() else bot_skin
+		if style: tex=skin_texture(tex,id,style)
 	if flip:
-		draw_set_transform(Vector2(x+w, y), 0, Vector2(-1,1))
+		local_view(Vector2(x+w, y), 0, Vector2(-1,1))
 		draw_texture_rect(tex, Rect2(0,0,w,h), false)
-		draw_set_transform(Vector2.ZERO)
+		local_view(Vector2.ZERO)
 	else:
 		draw_texture_rect(tex, Rect2(x,y,w,h), false)
 
@@ -65,6 +92,9 @@ func heading(x: float,y: float,w: float,value: String,px:=16,color:=GOLD):
 
 func sound(id, gain_db:=0.0, pitch:=1.0):
 	if muted or effects_volume==0: return
+	if muffled:
+		gain_db-=7.
+		pitch*=.73
 	if not $Effects.playing:
 		$Effects.stream = AudioStreamPolyphonic.new()
 		$Effects.play()
@@ -73,6 +103,17 @@ func sound(id, gain_db:=0.0, pitch:=1.0):
 func apply_volume():
 	$Music.volume_db = -80.0 if muted or not music_volume else -10.0 + linear_to_db(music_volume/100.0)
 	$Effects.volume_db = -80.0 if muted or not effects_volume else -4.0 + linear_to_db(effects_volume/100.0)
+
+func danger_music(active: bool):
+	if active and not muted and music_volume>0:
+		if not $Danger.playing:
+			var track: AudioStreamWAV=asset("Audio/Denyut",".wav")
+			track.loop_mode=AudioStreamWAV.LOOP_FORWARD
+			track.loop_end=roundi(track.get_length()*track.mix_rate)
+			$Danger.stream=track
+			$Danger.play()
+		$Danger.volume_db=-10.+linear_to_db(music_volume/100.)
+	elif $Danger.playing: $Danger.stop()
 
 func music(id):
 	var track: AudioStreamWAV = asset("Audio/Musik_"+id,".wav")

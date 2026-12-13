@@ -21,7 +21,7 @@ const OBSERVATIONS = [
 
 func draw_core(step: int, message: String):
 	panel(36,16,440,256)
-	heading(56,44,400,"AKTIFKAN INTI GALAKSI")
+	heading(56,44,400,"FASE 3   PULIHKAN INTI")
 	caption(56,49,400,37,"Bulan meredup saat purnama. Susun tiga benda langit sesuai perannya untuk membentuk gerhana Bulan.",12)
 	draw_rect(Rect2(56,93,400,88),Color("#090f21"))
 	for i in 3:
@@ -50,6 +50,7 @@ func draw_feedback(question: Dictionary, success: bool, timeout: bool, explanati
 	panel(32,16,448,256)
 	heading(50,44,412,"BENAR" if success else "WAKTU HABIS" if timeout else "OKSIGEN HABIS" if oxygen<=0 else "COBA LAGI")
 	var result := "+%d poin"%(3+stage) if success else "−5 oksigen   ·   Sisa %d%%"%ceili(oxygen)
+	if free_roam and not success: result="Coba lagi tanpa kehilangan oksigen"
 	caption(50,48,412,20,result,12,CYAN if success else Color("#ffad99"))
 	if success and question.has("diagram"):
 		caption(50,68,412,58,explanation,12)

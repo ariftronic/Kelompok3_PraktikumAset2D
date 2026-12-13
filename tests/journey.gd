@@ -32,7 +32,7 @@ func reopen():
 	# The entire journey runs in one frame. Avoid starting overlapping music streams.
 	var silent := AudioStreamWAV.new()
 	game.get_node("Music").stream = silent
-	for track in ["Menu", "Eksplorasi", "Pulang"]:
+	for track in ["Menu", "Wilayah1", "Wilayah2", "Wilayah3", "Wilayah4", "Wilayah5", "Pulang"]:
 		game.cache["res://assets/Audio/Musik_" + track + ".wav"] = silent
 	root.add_child(game)
 
@@ -44,7 +44,7 @@ func solve_terminals(retries: bool):
 		assert(game.page == "quiz" and game.terminal == i)
 		var q: Dictionary = game.questions[i]
 		assert(q.misi == game.stage + 1)
-		assert(game.visual() == (game.stage == 3 and i == 1))
+		assert(game.visual() == (i == 1))
 		if retries and i == 0:
 			var left: float = game.remaining
 			root.focus_exited.emit()
@@ -56,6 +56,10 @@ func solve_terminals(retries: bool):
 			assert(game.oxygen == 95 and game.feedback == q.petunjuk and not game.solved[i])
 			game.continue_feedback()
 		if retries and i == 1:
+			game.oxygen = 0
+			game.rescue()
+			assert(game.reserve_used and game.oxygen == 40 and game.page == "field")
+			game.interact()
 			game.oxygen = 5
 			game._physics_process(game.remaining + 0.1)
 			assert(game.page == "feedback" and game.timed_out and game.oxygen == 0)
@@ -68,7 +72,27 @@ func solve_terminals(retries: bool):
 			game.x = game.terminals[i]
 			game.interact()
 		assert(game.page == "quiz")
-		if game.visual():
+		if game.visual() and game.stage != 3:
+			match game.stage:
+				0:
+					for slot in 4:
+						if game.planet_slots[slot] == slot: continue
+						press_choice(slot)
+						press_choice(game.planet_slots.find(slot))
+					assert(game.puzzle_step == 1)
+					press_choice(2)
+				1:
+					for step in 2: press_choice(1)
+					press_choice(2)
+					for step in 4: press_choice(1)
+					press_choice(2)
+				2:
+					for step in 2: press_choice(0)
+					press_choice(2)
+				4:
+					for step in 6: press_choice(1)
+					press_choice(2)
+		elif game.visual():
 			var mouse := InputEventMouseButton.new()
 			mouse.button_index = MOUSE_BUTTON_LEFT
 			mouse.position = Vector2(240,103)
@@ -221,6 +245,12 @@ func guardian():
 		game._physics_process(game.arena.duration())
 		assert(game.arena.stars == wave + 1 and game.arena.state == "caught")
 		game._physics_process(.8)
+	assert(game.page == "pattern")
+	game._physics_process(3.1)
+	press_choice((game.arena.pattern[0]+1)%3)
+	assert(game.arena.age == 0 and game.arena.matched == 0)
+	game._physics_process(3.1)
+	for i in game.arena.pattern: press_choice(i)
 	assert(game.page == "core" and game.arena.energy == 3)
 	assert(before == [game.score, game.oxygen, game.stars, game.cleared, game.first_try])
 	return true
@@ -242,6 +272,21 @@ func journey():
 	game.toggle_shake()
 	game.show_page("map")
 	game.start_level(0)
+	game.x = game.width * .48
+	game.advance(0.)
+	game.x = game.terminals[0]
+	game.interact()
+	game.answer(game.order.find(game.questions[0].benar))
+	var selected: Array = game.questions.duplicate()
+	assert(game.parse_backup(game.export_data()))
+	assert(game.valid_checkpoint(game.import_buffer.get_value("checkpoint","0"),0))
+	assert(not game.parse_backup('{"astra":1,"progress":{"checkpoint":{"0":{"solved":[]}}}}'))
+	assert(not game.parse_backup('{"astra":1,"progress":{"misi":{"selesai":9}}}'))
+	assert(not game.parse_backup('{"astra":1,"progress":{"rapor":{"2":[1,"x"]}}}'))
+	reopen()
+	game.start_level(0)
+	assert(game.questions == selected and game.solved[0] and game.first_try == 1)
+	assert(game.checkpoint > 36 and game.x == game.checkpoint and game.score == 3)
 	assert(game.page == "arrival")
 	game.get_node("Interface").get_child(0).pressed.emit()
 	var pad := InputEventJoypadButton.new()
@@ -310,10 +355,16 @@ func journey():
 		assert(game.achieved(0) and game.achieved(2))
 		assert(game.achieved(1) == (n > 0) and game.achieved(3) == (n == 4))
 		game.next_mission()
+		assert(game.page == "memory" and game.memory == n)
+		for line in 3: press_choice(0)
 		assert(game.page == "recap")
 		game.finish_recap()
 	assert(game.page == "orbit")
 	game.get_node("Interface").get_child(0).pressed.emit()
+	assert(game.page == "porch")
+	press_choice(game.home_order.find(2))
+	assert(game.page == "porch" and game.porch_hint != "")
+	press_choice(game.home_order.find(1))
 	assert(game.page == "ending")
 	game._physics_process(game.ENDING_TIME - .05)
 	assert(game.page == "ending")
@@ -340,6 +391,7 @@ func journey():
 	press_choice(2)
 	assert(game.page == "orbit")
 	press_choice(0)
+	press_choice(3)
 	assert(game.page == "ending")
 	pad.button_index = JOY_BUTTON_A
 	game._input(pad)
@@ -361,6 +413,40 @@ func journey():
 	reopen()
 	for n in 5: assert(game.puzzle_done(n))
 	assert(game.review_topic() == -1)
+	assert(game.results() == [14,15,15])
+	game.open_journal(3)
+	assert(game.page == "journal" and game.topic == 3)
+	game.show_page("certificate")
+	assert(game.get_node("Interface").get_child(0) is LineEdit)
+	assert(not game.progress.has_section("checkpoint"))
+	var report: Array = game.last_result(0)
+	game.map_mode = 1
+	for i in 5:
+		game.start_level(i)
+		game.show_page("field")
+		game.x = game.secret_x()
+		game.feet = 103
+		game.interact()
+		assert(game.secret_open)
+		game.x += 72
+		game.interact()
+		assert(game.has_relic(i))
+		game.advance(.1)
+		game.hit(12)
+		assert(game.oxygen == 100)
+		game.at_dome()
+		assert(game.page == "map")
+	assert(game.achieved(8) and game.BADGES.size() == 12)
+	game.change_skin(0)
+	game.change_skin(1)
+	game.map_mode = 2
+	game.start_level(0)
+	game.show_page("field")
+	game._physics_process(.5)
+	game.complete_level()
+	assert(game.achieved(11) and game.last_result(0) == report)
+	reopen()
+	assert(game.suit == 1 and game.bot_skin == 1 and game.relic_count() == 5)
 	for n in 5:
 		assert(game.best_stars(n) == (2 if n == 0 else 3))
 		assert(game.progress.get_value("rekor", str(n)) == 14 + 3 * (3 + n))
