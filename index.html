@@ -4,7 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#0a0b1b">
-  <title>Astra Star Quest</title>
+  <title>Astra Star Quest · Sinyal Pulang</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon-192.png">
   <style>
     * { box-sizing:border-box }
     body { margin:0; background:#0a0b1b; color:#fff7db; font:16px system-ui,sans-serif; overflow:hidden; touch-action:none }
@@ -19,6 +21,16 @@
     p { color:#b9ddf9; max-width:85vw; margin:14px auto; font-size:15px }
     button { padding:13px 40px; color:#111a31; background:#ffda79; font:bold 17px system-ui; border:0; box-shadow:0 4px #c18037; cursor:pointer }
     button:focus-visible,button:hover { outline:2px solid #91e7ff; outline-offset:5px }
+    #flight { width:min(80vw,360px); height:72px; display:grid; place-items:center; position:relative }
+    #flight svg { width:106px; animation:hover 2.4s ease-in-out infinite; filter:drop-shadow(0 6px 10px #5bcaff44) }
+    dialog { background:#101229; color:#fff7db; padding:28px; border:2px solid #91e7ff; text-align:center; max-width:90vw }
+    dialog::backdrop { background:#060823cf }
+    dialog button { padding:10px 18px; margin:8px; font-size:16px }
+    #offline { font-size:12px; margin:10px; color:#91e7ff }
+    #boot { padding:max(12px,env(safe-area-inset-top)) 0 }
+    @keyframes hover { 0%,100% {transform:translateY(3px)} 50% {transform:translateY(-5px)} }
+    @media(max-height:500px) { img { width:min(52vw,44vh) } #flight {height:16vh} #flight svg {width:20vh} progress {margin-top:6px} p {margin:5px} button {padding:8px 28px} }
+    @media(prefers-reduced-motion: reduce) { #flight svg { animation:none } }
     small { position:absolute; bottom:5%; color:#91e7ff; display:none }
     @media (pointer:coarse) and (orientation:portrait) { small { display:block } }
   </style>
@@ -28,15 +40,44 @@
   <canvas id="canvas" tabindex="0" aria-label="Astra Star Quest"></canvas>
   <main id="boot">
     <img alt="Astra Star Quest" src="index.png">
+    <div id="flight" aria-hidden="true"><svg viewBox="0 0 52 26" shape-rendering="crispEdges">
+      <path fill="#fac772" d="M1 13h16v3H1zM10 4h6v3h3v4h-9zM18 16h12v3h-4v3H14v-3h4z"/>
+      <path fill="#95ebff" d="M6 10h8v3H6zM16 8h10V4h9v3h4v3h5v2h4v6H14v-7h2z"/>
+      <path fill="#536591" d="M26 8h8v2h4v3H26zM14 16h31v3H32v-2H14z"/>
+      <path fill="#fff8db" d="M28 5h6v2h-6zM17 11h7v2h-7zM41 13h5v2h-5z"/>
+    </svg></div>
     <progress id="bar" aria-label="Memuat permainan"></progress>
     <p id="info" role="status">Menyiapkan perjalanan…</p>
     <button id="play" hidden>Mulai bermain</button>
+    <span id="offline"></span>
     <small>Putar ponsel ke posisi mendatar agar kontrol mudah dijangkau.</small>
     <noscript>Aktifkan JavaScript untuk bermain.</noscript>
   </main>
   <script src="index.js"></script>
   <script>
-    const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":788936,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+    window.astraImport = callback => {
+      const chooser = document.createElement('dialog');
+      chooser.innerHTML = '<strong>Impor progres Astra</strong><p>Pilih cadangan JSON dari perangkat ini.</p><input hidden type="file" accept=".json,application/json"><button id="choose">Pilih berkas</button><button id="cancel">Batal</button>';
+      document.body.appendChild(chooser);
+      const file = chooser.querySelector('input');
+      chooser.onclose = () => { chooser.remove(); document.querySelector('#canvas').focus(); };
+      chooser.querySelector('#cancel').onclick = () => chooser.close();
+      chooser.querySelector('#choose').onclick = () => file.click();
+      file.onchange = async () => {
+        const item = file.files[0];
+        if (!item) return;
+        let data = '';
+        try { if (item.size <= 131072) data = await item.text(); }
+        catch { data = ''; }
+        chooser.close();
+        callback(data);
+      };
+      chooser.showModal();
+    };
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) document.getElementById('canvas').dispatchEvent(new FocusEvent('blur'));
+    });
+    const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":1438616,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
     const info = document.querySelector('#info');
     const play = document.querySelector('#play');
     const bar = document.querySelector('#bar');
@@ -52,11 +93,19 @@
       const missing = Engine.getMissingFeatures({threads:false});
       if (missing.length) throw new Error(missing.join(', '));
       config.onProgress = (current, total) => {
-        if (total) { bar.max = total; bar.value = current; }
+        if (total) { bar.max = total; bar.value = current;
+          info.textContent = 'Mengunduh perjalanan… ' + Math.min(100, Math.floor(100*current/total)) + '%'; }
       };
       const engine = new Engine(config);
       const pack = config.mainPack || config.executable + '.pck';
       await Promise.all([engine.init(config.executable),engine.preloadFile(pack,pack)]);
+      if ('serviceWorker' in navigator && window.isSecureContext) {
+        const offline = document.querySelector('#offline');
+        offline.textContent = 'Menyiapkan mode offline…';
+        navigator.serviceWorker.register('./sw.js').then(() => navigator.serviceWorker.ready)
+          .then(() => { offline.textContent = 'Siap dimainkan offline'; })
+          .catch(() => { offline.textContent = 'Mode offline belum tersedia'; });
+      }
       bar.hidden = true;
       info.textContent = 'Lima misi untuk menemukan jalan pulang.';
       play.hidden = false;
